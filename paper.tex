@@ -1,0 +1,270 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[left=23mm,right=23mm,top=24mm,bottom=24mm]{geometry}
+\definecolor{ink}{HTML}{172D42}
+\definecolor{accent}{HTML}{00695D}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Simultaneous failure of the Clunie--Sheil-Small coefficient-difference bound},pdfauthor={Letian Cheng}}
+\linespread{1.035}\pagestyle{empty}\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.3pt plus 1pt minus 1pt}
+\widowpenalty=8000\clubpenalty=8000
+\setlength{\emergencystretch}{12pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{12pt}{6pt}{\sffamily\bfseries\color{accent}\Large}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{8pt}{3pt}{\sffamily\bfseries\color{accent}\large}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\SH}{\mathcal S_H^0}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\begin{document}
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont
+Simultaneous failure of the Clunie--Sheil-Small\\
+coefficient-difference bound\par}
+\vspace{5pt}
+{\sffamily\bfseries Letian Cheng}\hfill
+{\sffamily\small\href{https://orcid.org/0009-0000-6761-4654}{ORCID 0009-0000-6761-4654}}\par
+\vspace{5pt}
+{\small\textbf{Abstract.}
+For each $K>1$ we construct a single normalized univalent harmonic $K$-quasiconformal map of the disk with $|a_n|-|b_n|\ge (1+c)n$ at every $n\ge2$, for some $c>0$. The first arbitrarily many coanalytic coefficients can be made exactly zero. We also show that every finite coefficient vector of the analytic Koebe function is an interior point of the corresponding harmonic coefficient body, even with this distortion restriction. The construction varies a slit by a small oscillation and a transverse displacement. A quadratic term in the displacement controls all the coefficient inequalities at once.\par}
+
+\section{The fixed-index question}
+
+Write $\SH(K)$ for the sense-preserving univalent harmonic maps of $\D$ with
+\[
+ f=h+\overline{g},\qquad h(z)=z+\sum_{n\ge2}a_nz^n,\qquad
+ g(z)=\sum_{n\ge2}b_nz^n,\qquad
+ \norm{g'/h'}\le\frac{K-1}{K+1}.
+\]
+In 1984 Clunie and Sheil-Small \cite[\S7.2]{CS} proposed the bound
+$\big||a_n|-|b_n|\big|\le n$. They singled out the uncertainty already at $n=2$.
+Das \cite[Theorem 1.1]{Das} disproved the general assertion by constructing, for each $K>1$, a map with a difference of order $n^{1+\eps_K}$ for large $n$. His theorem leaves the first indices unspecified. We ask whether a single map can violate the inequality at \emph{every} index, starting with the second.
+
+\begin{theorem}\label{t:main}
+Given $K>1$ and an integer $N\ge2$, there are $f\in\SH(K)$ and $c>0$ such that
+\[
+ b_2=\cdots=b_N=0,\qquad |a_n|-|b_n|\ge(1+c)n\quad(n\ge2).
+\]
+The coefficients $a_2,\ldots,a_N$ can all be taken real and positive.
+\end{theorem}
+
+\begin{theorem}\label{t:int}
+For the same $K,N$, the vector $(2,3,\ldots,N,0,\ldots,0)$ is an interior point in $\C^{2N-2}$ of the set of vectors $(a_2,\ldots,a_N,b_2,\ldots,b_N)$ attained in $\SH(K)$.
+\end{theorem}
+
+Section~7 gives a short independent calculation for $n=2$, with $b_2=0$ and $a_2=2+24t^2+O(t^3)$. The second theorem puts the analytic Koebe vector inside the harmonic coefficient body. The first adds uniform control of the entire tail. Neither theorem disproves the separate conjectured upper bounds on $|a_n|$ and $|b_n|$. In fact, our maps in Theorem~\ref{t:main} can satisfy both strictly, as noted in \S5.
+
+{\small\color{ink}\textbf{Research status.} This draft and its mathematical arguments were developed with OpenAI Codex. They have not been independently reviewed or formally verified.\par}
+\newpage
+
+\section{Mapping onto the complement of a graph}
+
+Set $k(z)=z/(1-z)^2$. On $z=e^{i\theta}\ne1$ its value is real and equals
+$-1/(4\sin^2(\theta/2))$. We write $U_n=[z^n]U$ for Taylor coefficients. Given analytic $A,B$ with $A(0)=B(0)=0$ and $A_1=B_1=1$, put
+\[
+ f=\re A+i\im B,\qquad h=(A+B)/2,\quad g=(A-B)/2 .
+\]
+Fix $0<\eta<1$ so small that $\eta/(1-\eta)<(K-1)/(K+1)$.
+
+\begin{lemma}\label{graph}
+Suppose $A=\alpha k+P$ and $B=\beta k+Q$, with $\alpha,\beta>0$ and $P,Q$ smooth on $\overline\D$. Suppose also that
+\begin{equation}\label{close}
+ \norm{A'/k'-1}<\eta,\qquad \norm{B'/k'-1}<\eta .
+\end{equation}
+If on $\partial\D\setminus\{1\}$ we have $\im B=\Phi(\re A)$ for some continuous real function $\Phi$ on $\R$, then $f\in\SH(K)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{close}, $|h'|\ge(1-\eta)|k'|$ and $|g'|\le\eta |k'|$. Thus $f$ is a local diffeomorphism with the required distortion. Put $x_*=\max_{\partial\D\setminus\{1\}}\re A$. The boundary trace is the simple half-graph
+\[
+ \Gamma=\{x+i\Phi(x):x\le x_*\}.
+\]
+Its complement is path connected, as the vertical translation by $-\Phi(x)$ straightens the graph. Near $1$ the map is an invertible real linear image of $k$ plus a bounded term, so $|f|\to\infty$. Preimages of compact subsets of $\C\setminus\Gamma$ are consequently compact in the disk.
+
+To count preimages, interpolate $A,B$ linearly from $k,k$ to $A,B$. Each intermediate pair satisfies \eqref{close}. Escape to infinity at $1$ is uniform along this path, since the two leading factors stay bounded below by a positive constant. On the rest of the boundary the real part is bounded above uniformly. Choose a positive real $w$ larger than this bound. The solutions of $f_t(z)=w$ along the interpolation stay in a common compact subset of $\D$. Their number is locally constant by the inverse function theorem and compactness. At the start there is one solution by the usual Koebe formula
+\[
+ k(z)=\tfrac14\big(((1+z)/(1-z))^2-1\big).
+\]
+Thus there is one at the end. The same compactness argument along paths off $\Gamma$ gives one preimage for every point off $\Gamma$. Two distinct preimages of any point of $\Gamma$ would give two preimages of a nearby point off $\Gamma$ by local invertibility. The image misses $\Gamma$ itself. Otherwise a sequence tending to a boundary preimage of an attained point on the graph would contradict continuity of the inverse there.
+\end{proof}
+
+\textbf{A boundary condition.}
+When varying $A$ or $B$ by a smooth analytic function $P$, we impose $P'(-1)=0$. Then $P'/k'=P'(z)(1-z)^3/(1+z)$ is bounded by $8\norm{P''}$. In particular, smooth perturbations satisfying this condition preserve the strict inequalities in \eqref{close} if sufficiently small.
+\newpage
+
+\section{A transverse displacement with prescribed moments}
+
+Define
+\[
+ P_N(z)=\sum_{j=1}^{N}jz^j+\tfrac N2 z^{N+1},\qquad
+ A^0=(1+s)k-sP_N .
+\]
+Then $P_N'(-1)=0$, by the alternating sum of the first $N$ squares. Choose $s>0$ sufficiently small. The first $N$ coefficients of $A^0$ agree with those of $k$, and
+\begin{equation}\label{gap}
+ 1+s/2\le A^0_n/n\le 1+s\quad(n>N).
+\end{equation}
+The first inequality of \eqref{close} holds. The even boundary function $X_0(\theta)=\re A^0(e^{i\theta})$ has positive derivative on $0<\theta<\pi$. Indeed the derivative of the polynomial contribution is $O(s\sin\theta)$, whereas $(k(e^{i\theta}))'_\theta=\sin\theta/(8\sin^4(\theta/2))$.
+
+Choose an open interval $I$ compactly contained in $(0,\pi)$ and put $J=X_0(I)$. Angular means over $[-\pi,\pi]$ are written $\av{\cdot}$. For a nearby $A$ let $X(\theta)=\re A(e^{i\theta})$. With $\phi\in C^\infty_c(J,\R)$, take
+\[
+ Y(\theta)=\phi(X(\theta)),\qquad
+ D(z)=2i\sum_{n\ge1}\av{Y(\theta)e^{-in\theta}} z^n.
+\]
+Here and below the perturbations of $A^0$ are polynomials. The support of $Y$ stays away from $0,\pi$ and $-\pi$ for small perturbations with $\phi$ in a fixed finite-dimensional space. The boundary value of $\im D$ is $Y-\av{Y}$. In particular
+\begin{equation}\label{fourier}
+ \re D_n=2\av{Y\sin n\theta},\qquad \im D_n=2\av{Y\cos n\theta},\qquad
+ D'(-1)=i\av{Y/(1+\cos\theta)} .
+\end{equation}
+The last identity follows by differentiating the geometric series kernel $2iz/(e^{i\theta}-z)$ away from the support. All these constructions are smooth in finite-dimensional parameters, also in every fixed $C^j$ norm on the closed disk by Fourier decay.
+
+We impose the $N+1$ conditions
+\begin{equation}\label{mom}
+ \av{Y w}=0,\qquad w=\cos\theta,\ldots,\cos N\theta,\ (1+\cos\theta)^{-1}.
+\end{equation}
+There exist fixed real $\rho_1,\ldots,\rho_{N+1}\in C^\infty_c(J)$ whose moment matrix at $X_0$ is invertible. Indeed the displayed weights are linearly independent on $I$. In the variable $\cos\theta$ the last has a pole, and the others are polynomials of distinct degrees. By evenness and the change of variable $x=X_0(\theta)$ on $I$, an annihilating linear combination would have to vanish on $I$.
+
+For a seed $\psi\in C^\infty_c(J)$ write $\phi=\mathcal P_X\psi$ for the result of adding a linear combination of the $\rho_j$ to enforce \eqref{mom}. The matrix stays invertible near $X_0$. The correction coefficients are $O(\norm{\psi})$, with constants uniform there. We have $D'(-1)=0$ and $D_1,\ldots,D_N$ real.
+\newpage
+
+\section{An oscillation that improves every coefficient}
+
+Choose a smooth nonnegative $\chi$ of compact support in $I$, positive on some interval. For integers $m>N+1$, set
+\[
+ C_m(z)=z^m(1+z)^2,\qquad
+ V_m(\theta)=\im C_m(e^{i\theta})=4\cos^2(\theta/2)\sin((m+1)\theta).
+\]
+We choose a small seed with derivative in phase with this oscillation. On $J$ prescribe
+\begin{equation}\label{seed}
+ \psi_m'(X_0(\theta))=\chi(\theta)\sin((m+1)\theta)
+          +O(m^{-1})\quad(\theta\in I),\qquad \norm{\psi_m}=O(m^{-1}).
+\end{equation}
+Indeed the indefinite integral of the first term in the $x$ variable is uniformly $O(1/m)$ by integration by parts against $\chi X_0'$. Subtract its total integral times a fixed smooth bump of integral one in $J$ from the derivative, then integrate from the left endpoint. This makes $\psi_m$ compactly supported. At $X_0$ the corrected $\phi_m=\mathcal P_{X_0}\psi_m$ obeys the same estimates.
+
+Consider a smooth real parameter $t$ and a family
+\[
+ A(t)=A^0+it C_m+O_m(t^2)
+\]
+with the error a polynomial of bounded degree, vanishing at zero with derivative zero at $-1$. Form $Y(t),D(t)$ as in \S3 using $\mathcal P_{X(t)}\psi_m$. At $t=0$ the trace $Y$ is even. Thus $\re D_n(0)=0$ for every $n$, and $D_j(0)=0$ for $1\le j\le N$. The odd part of $\dot Y(0)$ is
+\[
+ -V_m(\theta)\phi_m'(X_0(\theta)),
+\]
+since differentiating the correction coefficients gives an even function. Consequently, with $L_n(\theta)=\sin\theta-\sin(n\theta)/n$,
+\begin{equation}\label{gain}
+ \left.\frac d{dt}\re\left(\frac{D_n(t)}n-D_1(t)\right)\right|_{t=0}
+ =\frac2\pi\int_I L_n(\theta)V_m(\theta)\phi_m'(X_0(\theta))\,d\theta .
+\end{equation}
+
+There is a constant $d>0$ such that \eqref{gain} is at least $d$ for all $n\ge2$ and all sufficiently large $m$. In fact $|\sin(n\theta)|<n\sin\theta$ on $(0,\pi)$ for $n\ge2$, by strictness in the geometric sum for $\sin(n\theta)/\sin\theta$. On $\overline I$ the lower bound for $L_n$ is uniform, using $1/n\to0$ for the tail and compactness for the rest. Inserting \eqref{seed} now gives a nonnegative main integrand
+\[
+ 4 L_n(\theta)\cos^2(\theta/2)\chi(\theta)\sin^2((m+1)\theta)
+\]
+and an integrated error $O(1/m)$ uniform in $n$. The integral without the factor $L_n$ tends to $2\int_I\cos^2(\theta/2)\chi(\theta)\,d\theta>0$.
+
+For fixed $m$, the first order expansion in \eqref{gain} has error $O_m(t^2)$ uniformly in $n$, by \eqref{fourier} and Taylor expansion of the trace in the uniform norm. Also $|D_n(t)|\le C/m$ for all $n$ and all sufficiently small $t$, with $C$ independent of $m$, by the uniform bound on the corrected seed.
+\newpage
+
+\section{Matching the initial coefficients}
+
+For $2\le j\le N$ put
+\[
+ H_j(z)=z^j-\frac{j(-1)^{j-1}}{(N+1)(-1)^N}z^{N+1}.
+\]
+These polynomials have derivative zero at $-1$. For real parameters $u_j$ set
+\[
+ A=A^0+it C_m+\sum_{j=2}^N u_j H_j,\qquad
+ B=\frac{k+tD}{1+t D_1},
+\]
+where $D$ uses the seed and correction of \S4 at the actual $X=\re A$ on the circle. The denominator is real and positive near $(t,u)=(0,0)$. The graph condition of Lemma~\ref{graph} follows from
+\[
+ \im B=\frac{t}{1+tD_1}\big(\phi(X)-\av{Y}\big)
+ \qquad\text{on }\partial\D\setminus\{1\}.
+\]
+Both inequalities in \eqref{close} hold for fixed $m$ and small parameters, by the derivative conditions at $-1$ and smooth dependence.
+
+Impose the real equations $j+u_j=B_j$ for $2\le j\le N$. At the origin the Jacobian of the left sides minus the right sides with respect to $u$ is the identity. The implicit function theorem gives smooth $u(t)$ with $u(0)=0$. Moreover $u'(0)=0$ since $D_j(0)=D_1(0)=0$ for these indices. Thus the path has precisely the first variation used in \S4. We have $A_j=B_j$ through degree $N$.
+
+For all large $m$, and then small positive $t$ depending on $m$, \eqref{gain} and its uniform remainder give
+\begin{equation}\label{boost}
+ \re(B_n/n)=1+\frac{t\re(D_n/n-D_1)}{1+tD_1}\ge 1+dt^2/4
+ \qquad(n\ge2).
+\end{equation}
+This proves the claim for $n\le N$. For $n>N$ write $a=A_n/n$ and $b=B_n/n$. By \eqref{gap} and uniform continuity of the coefficients after division by $n$, we can take $t$ small enough to have $\re(a-b)\ge s/4$. Since the polynomial corrections $u_j H_j$ are real and $C_m$ starts in degree $m$,
+\[
+ |\im(a-b)|\le C_1 t/m
+\]
+with $C_1$ independent of $m,n$. Using $|x+iy|\le x+y^2/(2x)$ for $x>0$ gives
+\[
+ \frac{|a_n|-|b_n|}{n}=\frac{|a+b|-|a-b|}{2}
+ \ge\re b-\frac{|\im(a-b)|^2}{4\re(a-b)}
+ \ge 1+\left(\frac d4-\frac{C_1^2}{sm^2}\right)t^2 .
+\]
+We first fix $m$ so the parenthesis exceeds $d/8$, then take $t>0$ small. This proves Theorem~\ref{t:main} with $c=dt^2/8$.
+
+The two individual bounds remain strict if $s$ and then $t$ are small enough. Indeed $|a_n/n-1|$ and $|b_n/n|$ can both be kept below $1/5$ uniformly. The proposed bounds divided by $n$ are $(n+1)(2n+1)/(6n)$ and $(n-1)(2n-1)/(6n)$, with minima $5/4$ and $1/4$ for $n\ge2$.
+\newpage
+
+\section{An interior point of the coefficient body}
+
+To prove Theorem~\ref{t:int}, use $s=0$ and fix $A=k+i\tau C_m$ with $m>N+1$ large and $\tau\ne0$ small. Its initial coefficients equal those of $k$. Start with $B=k$. We show that the coefficients $B_2,\ldots,B_N$ can be varied independently, with $A$ held fixed.
+
+For the displacement in \S3 impose only $\av{Y/(1+\cos\theta)}=0$, by adding a multiple of one fixed nonnegative, nonzero bump in $J$. For any finite linear combination of the corrected displacements use
+\[
+ B=\frac{k+D-i(\im D_1) A}{1+\re D_1}.
+\]
+This preserves $B_1=1$ and the graph condition, since $\im(-iA)=-X$ on the boundary. At the zero displacement the differential in the $B_n$ coordinates is $D_n-nD_1$, $2\le n\le N$.
+
+At $\tau=0$ the real parts of these differentials vanish. Their imaginary parts have full rank $N-1$, since the weights $\cos(n\theta)-n\cos\theta$ for $2\le n\le N$ and $(1+\cos\theta)^{-1}$ are independent on $I$. As in \S3, choose $N-1$ fixed test functions on $J$ giving an invertible imaginary block after the one correction.
+
+For each $2\le j\le N$ take a seed as in \eqref{seed} with $\chi$ replaced by $\chi L_j$. Its corrected size at $\tau=0$ is $O(1/m)$, hence so is the imaginary block of these columns. Differentiating their real block with respect to $\tau$ at zero, \eqref{gain} shows that the matrix tends as $m\to\infty$ to
+\[
+ \left(\frac{4n}{\pi}\int_I L_n L_j\cos^2(\theta/2)\chi(\theta)\,d\theta
+ \right)_{2\le n,j\le N}.
+\]
+This follows by averaging the squared sine for each fixed pair. The matrix is a positive row scaling of a positive definite Gram matrix, by independence of the sine polynomials on any interval. The derivative of the real block of the fixed columns is bounded independently of $m$, since it involves $V_m$ without derivatives and the derivative of the correction contributes an even function.
+
+Divide the real rows by $\tau$ and let $\tau\to0$ for fixed $m$. With imaginary rows first and fixed columns first, the resulting matrix has invertible upper left block, upper right block $O(1/m)$, bounded lower left block and lower right block tending to an invertible matrix. Its Schur complement is invertible for large $m$. Hence the original differential has full real rank for such $m$ and sufficiently small nonzero $\tau$.
+
+Finally vary $A$ by complex multiples of the $H_j$ from \S5. The full differential is block triangular with invertible diagonal blocks. Lemma~\ref{graph} still applies in a neighbourhood of the base point. The local inverse theorem and the invertible change from $(A_n,B_n)$ to $(a_n,b_n)$ prove Theorem~\ref{t:int}.
+
+\newpage
+\section{A short calculation for the second coefficient}
+
+We give a separate construction for the index mentioned explicitly in \cite[\S7.2]{CS}. Only Lemma~\ref{graph} and the Fourier formula \eqref{fourier} are needed. In this example
+\[
+ b_2=0,\qquad a_2=2+24t^2+O(t^3).
+\]
+Let $H=z^2(1+z)^2$, $C=z^3(1+z)^2$, and $A=k+rH+itC$ for small real $r,t$.
+Write $X=\re A(e^{i\theta})$, $u=\cos\theta$ and $v=1+1/(2X)$. Here $X$ stays negative, $v$ extends smoothly at $\theta=0$ and $v=u$ at $(r,t)=(0,0)$. At $\pi$, $1+v$ vanishes to at least second order because $H,C$ have double zeros at $-1$.
+
+Put $T_4(v)=8v^4-8v^2+1$ and $w(v)=(v,2v^2-1,1/(1+v))$. Take
+\[
+ Y=-2(1+v)T_4(v)+(1+v)^2\sum_{j=1}^3 \lambda_j w_j(v)
+\]
+with the removable singularity cancelled. Solve $\av{Y w_j(u)}=0$ for $j=1,2,3$. At the origin the matrix is the positive definite Gram matrix of $(1+u)w_j(u)$, so the solution depends smoothly on $r,t$. There $\lambda=0$ since the first term is $-\re C(e^{i\theta})$ and is orthogonal to all three weights. The last orthogonality follows by cancelling $1+u$. In particular $D=-iC$ at the origin. Formula \eqref{fourier} for $D'(-1)$ still holds by radial passage to the limit, since $Y=O((\theta-\pi)^2)$ there and $|e^{i\theta}+q|^2\ge 2q(1+\cos\theta)$ for $0<q<1$.
+
+Now take $B=(k+tD)/(1+tD_1)$. The trace of $\im B$ is a continuous function of $X$, which can be extended constantly above the largest boundary value of $X$. Lemma~\ref{graph} applies for small parameters. Solve $2+r=B_2$ by the implicit function theorem. The derivative of $2+r-B_2$ in $r$ at zero is 1, and $D_1=D_2=0$ there, so $r'(0)=0$.
+
+Write $R+iV=C(e^{i\theta})=2(1+u)e^{4i\theta}$. At zero the odd part of the derivative of $Y$ along the solution is $V R'/X_0'$, since $\dot X=-V$ and the seed at zero is $-R$. Here primes denote angular derivatives and $X_0'=\sin\theta/(2(1-u)^2)$. Thus
+\[
+ \left.\frac d{dt}\left(D_2/2-D_1\right)\right|_{0}
+ =-\frac4\pi\int_0^\pi(1-u)^3 V R'\,d\theta
+ =\frac{32}{\pi}\int_0^\pi(1-u)^3(1+u)^2\,d\theta=12 .
+\]
+Indeed the terms of frequency eight integrate to zero against the remaining trigonometric factors of degree at most five, and the last polynomial has mean $3/8$. It follows that $r=t(D_2-2D_1)/(1+tD_1)=24t^2+O(t^3)$, as claimed.
+
+{\small
+\begin{thebibliography}{2}
+\setlength{\itemsep}{1pt}
+\bibitem{CS} J. Clunie and T. Sheil-Small, \href{https://www.acadsci.fi/mathematica/Vol09/vol09pp003-025.pdf\#page=22}{Harmonic univalent functions}, Ann. Acad. Sci. Fenn. Ser. A I Math. \textbf{9} (1984), 3--25. See p.~24.
+\bibitem{Das} S. Das, \href{https://arxiv.org/abs/2610.07770}{A counterexample to the Clunie--Sheil-Small coefficient-difference conjecture via quasiconformal maps}, arXiv:2610.07770 (2026).
+\end{thebibliography}}
+\end{document}
